@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Team Weekly Roster & Stat Summary</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    p.sub { color: #64748b; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 600; }
+    .good { color: #15803d; font-weight: 600; }
+    .warn { color: #b45309; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Weekly Roster & Performance Snapshot</h1>
+  <p class="sub">Auto-calculated from raw practice and match logs</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Pos</th>
+        <th>Attendance</th>
+        <th>Kills / Err / Att</th>
+        <th>Hitting %</th>
+        <th>Aces / S-Err</th>
+      </tr>
+    </thead>
+    <tbody id="summary-body"></tbody>
+  </table>
+
+  <script>
+    // 1. INPUT DATA: Raw session logs (add more players or weeks here)
+    const sessionLogs = [
+      { player: "Maya", pos: "OH", week: "W1", attended: 1, kills: 14, err: 5, att: 36, aces: 3, serErr: 2 },
+      { player: "Maya", pos: "OH", week: "W2", attended: 1, kills: 18, err: 4, att: 40, aces: 4, serErr: 1 },
+      { player: "Maya", pos: "OH", week: "W3", attended: 1, kills: 12, err: 6, att: 5, aces: 2, serErr: 5 },
+      { player: "Chloe", pos: "MB", week: "W1", attended: 1, kills: 10, err: 2, att: 20, aces: 1, serErr: 1 },
+      { player: "Chloe", pos: "MB", week: "W2", attended: 0, kills: 0,  err: 0, att: 0,  aces: 0, serErr: 0 },
+      { player: "Elena", pos: "S",  week: "W1", attended: 1, kills: 4,  err: 1, att: 10, aces: 2, serErr: 0 },
+      { player: "Elena", pos: "S",  week: "W2", attended: 1, kills: 5,  err: 1, att: 12, aces: 3, serErr: 1 }
+    ];
+
+    // 2. MATH: Group logs by player and sum their totals
+    const grouped = {};
+    for (const row of sessionLogs) {
+      if (!grouped[row.player]) {
+        grouped[row.player] = {
+          player: row.player, pos: row.pos,
+          totalSessions: 0, attended: 0,
+          kills: 0, err: 0, att: 0,
+          aces: 0, serErr: 0
+        };
+      }
+      const p = grouped[row.player];
+      p.totalSessions += 1;
+      p.attended += row.attended;
+      p.kills += row.kills;
+      p.err += row.err;
+      p.att += row.att;
+      p.aces += row.aces;
+      p.serErr += row.serErr;
+    }
+
+    // 3. OUTPUT: Calculate percentages and render rows into the HTML table
+    const tbody = document.getElementById("summary-body");
+    Object.values(grouped).forEach(p => {
+      const hitPct = p.att > 0 ? ((p.kills - p.err) / p.att).toFixed(3) : "0.000";
+      const attPct = Math.round((p.attended / p.totalSessions) * 100);
+      const hitClass = Number(hitPct) >= 0.25 ? "good" : "warn";
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${p.player}</strong></td>
+        <td>${p.pos}</td>
+        <td>${p.attended}/${p.totalSessions} (${attPct}%)</td>
+        <td>${p.kills} / ${p.err} / ${p.att}</td>
+        <td class="${hitClass}">${hitPct}</td>
+        <td>${p.aces} / ${p.serErr}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
