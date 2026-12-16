@@ -10,27 +10,25 @@
     <h1>Weekly Roster & Performance Snapshot</h1>
     <p class="sub">Auto-calculated from raw practice and match logs</p>
 
-    <div class="Html-container">
-      <table>
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th>Pos</th>
-            <th>Attendance</th>
-            <th>Kills / Err / Att</th>
-            <th>Hitting %</th>
-            <th>Aces / S-Err</th>
-          </tr>
-        </thead>
-        <tbody id="summary-body"></tbody>
-      </table>
-
-      <div class="controls">
-        <button class="clear-data-btn">Clear All Data</button>
-        <button class="week-filter-btn">Filter by Week</button>
-      </div>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Player</th>
+          <th>Pos</th>
+          <th>Attendance</th>
+          <th>Kills / Err / Att</th>
+          <th>Hitting %</th>
+          <th>Aces / S-Err</th>
+        </tr>
+      </thead>
+      <tbody id="summary-body"></tbody>
+    </table>
     
+    <data class="week-filter" id="week-filter">
+      <input type="text" class="data-input" id="week-filter-input" placeholder="Enter Week (e.g., W1, W2)">
+      <button class="apply-filter-btn" id="apply-filter-btn">Apply Filter</button>
+      <button class="clear-filter-btn" id="clear-filter-btn">Clear Filter</button>
+    </data>
 
     <div class="data-entry">
       <input type="text" class="data-input" id="name-adder" placeholder="Add Name">

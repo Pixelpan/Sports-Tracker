@@ -20,8 +20,6 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1.25rem;
-  width: 60%; 
-  display: inline-block;
 }
 
 th, td {
@@ -46,7 +44,7 @@ th {
 }
 
 .data-entry {
-  margin-top: 2rem;
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -77,59 +75,45 @@ th {
   background: #1d4ed8;
 }
 
-.clear-data-btn {
+.week-filter {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.apply-filter-btn {
+  padding: 0.5rem 1rem;
+  background: #10b981;
+  color: white;
+  border: none;
+  width: 194px;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.apply-filter-btn:hover {
+  background: #059669;
+}
+
+.apply-filter-btn:active {
+  background: #047857;
+}
+
+.clear-filter-btn {
   padding: 0.5rem 1rem;
   background: #ef4444;
   color: white;
   border: none;
-  width: 75px;
-  height: 75px;
-  border-radius: 1rem;
+  width: 194px;
+  border-radius: 0.25rem;
   cursor: pointer;
-  font-size: 0.9rem;
-  display: inline-block;
 }
 
-.clear-data-btn:hover {
+.clear-filter-btn:hover {
   background: #dc2626;
 }
 
-.clear-data-btn:active {
+.clear-filter-btn:active {
   background: #b91c1c;
-}
-
-.week-filter-btn {
-  padding: 0.5rem 1rem;
-  background: #1c6ce4;
-  color: white;
-  border: none;
-  width: 75px;
-  height: 75px;
-  border-radius: 1rem;
-  cursor: pointer;
-  font-size: 0.9rem;
-  display: inline-block;
-}
-
-.week-filter-btn:hover {
-  background: #155ab6;
-}
-
-.week-filter-btn:active {
-  background: #0f3e7a;
-}
-
-.controls {
-  width: 10%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  display: inline-block;
-}
-
-.Html-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }

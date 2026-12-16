@@ -1,6 +1,5 @@
 // Add button to delete specific weeks 5
 // make delte buttondlete hole player 4
-// Add button pr something to see specific weeks only 3
 
 // 1. INPUT DATA: Raw session logs (add more players or weeks here)
 let sessionLogs = JSON.parse(localStorage.getItem("sessionLogs")) || [
@@ -43,10 +42,28 @@ document.querySelector(".add-player-btn").addEventListener("click", () => {
   }
 });
 
+let chosenSessionLogs = sessionLogs;
 // 2. MATH: Group logs by player and sum their totals
+
+document.getElementById("apply-filter-btn").addEventListener("click", () => {
+    const weekInput = document.getElementById("week-filter-input").value.trim();
+    if (weekInput) {
+      chosenSessionLogs = sessionLogs.filter(log => log.week === weekInput);
+    }
+    renderStats();
+});
+
+document.getElementById("clear-filter-btn").addEventListener("click", () => {
+    chosenSessionLogs = sessionLogs;
+    document.getElementById("week-filter-input").value = "";
+    renderStats();
+});
+
 function renderStats() {
+
+
   const grouped = {};
-  for (const row of sessionLogs) {
+  for (const row of chosenSessionLogs) {
     if (!grouped[row.player]) {
       grouped[row.player] = {
         player: row.player, pos: row.pos,
