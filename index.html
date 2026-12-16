@@ -105,7 +105,7 @@
       <input type="text" class="data-input" id="name-adder" placeholder="Add Name">
       <input type="text" class="data-input" id="position-adder" placeholder="Add Position">
       <input type="text" class="data-input" id="week-adder" placeholder="Add Week (e.g., W1, W2)">
-      <input type="number" class="data-input" id="attended-adder" placeholder="Add Attendance">
+      <input type="text" class="data-input" id="attended-adder" placeholder="Add Attendance">
       <input type="number" class="data-input" id="kills-adder" placeholder="Add Kills">
       <input type="number" class="data-input" id="err-adder" placeholder="Add Attack Errors">
       <input type="number" class="data-input" id="att-adder" placeholder="Add Attack Attempts">
@@ -116,12 +116,13 @@
     
 
     <script>
-      // Add button to delete specific weeks
-      // Add button pr something to see specific weeks only
-      // make attended a yes or no instead of a number
+      // Add button to delete specific weeks 5
+      // make delte buttondlete hole player 4
+      // Add button pr something to see specific weeks only 3
+      // make attended a yes or no instead of a number 2
 
       // 1. INPUT DATA: Raw session logs (add more players or weeks here)
-      let sessionLogs = [
+      let sessionLogs = JSON.parse(localStorage.getItem("sessionLogs")) || [
         { player: "Maya", pos: "OH", week: "W1", attended: 1, kills: 14, err: 5, att: 36, aces: 3, serErr: 2 },
         { player: "Maya", pos: "OH", week: "W2", attended: 1, kills: 18, err: 4, att: 40, aces: 4, serErr: 1 },
         { player: "Chloe", pos: "MB", week: "W1", attended: 1, kills: 10, err: 2, att: 20, aces: 1, serErr: 1 },
@@ -131,18 +132,27 @@
       ];
 
       document.querySelector(".add-player-btn").addEventListener("click", () => {
-        const name = document.getElementById("name-adder").value.trim();
-        const pos = document.getElementById("position-adder").value.trim();
-        const week = document.getElementById("week-adder").value.trim();
-        const attended = parseInt(document.getElementById("attended-adder").value.trim() || 0);
-        const kills = parseInt(document.getElementById("kills-adder").value.trim() || 0);
-        const err = parseInt(document.getElementById("err-adder").value.trim() || 0);
-        const att = parseInt(document.getElementById("att-adder").value.trim() || 0);
-        const aces = parseInt(document.getElementById("aces-adder").value.trim() || 0);
-        const serErr = parseInt(document.getElementById("serErr-adder").value.trim() || 0);
+        let p = {}
 
-        if (name && pos && week) {
-          sessionLogs.push({ player: name, pos, week, attended, kills, err, att, aces, serErr });
+        p.name = document.getElementById("name-adder").value.trim();
+        p.pos = document.getElementById("position-adder").value.trim();
+        p.week = document.getElementById("week-adder").value.trim();
+        p.attended = document.getElementById("attended-adder").value.trim() || 0;
+        p.kills = parseInt(document.getElementById("kills-adder").value.trim() || 0);
+        p.err = parseInt(document.getElementById("err-adder").value.trim() || 0);
+        p.att = parseInt(document.getElementById("att-adder").value.trim() || 0);
+        p.aces = parseInt(document.getElementById("aces-adder").value.trim() || 0);
+        p.serErr = parseInt(document.getElementById("serErr-adder").value.trim() || 0);
+
+        if (p.attended === 'yes' || p.attended === 'Yes' || p.attended === 'y' || p.attended === 'YES') {
+          p.attended = 1;
+        } else if (p.attended === 'no' || p.attended === 'No' || p.attended === 'n' || p.attended === 'NO') {
+          p.attended = 0;
+        }
+
+        if (p.name && p.pos && p.week) {
+          sessionLogs.push({ player: p.name, pos: p.pos, week: p.week, attended: p.attended, kills: p.kills, err: p.err, att: p.att, aces: p.aces, serErr: p.serErr });
+          localStorage.setItem("sessionLogs", JSON.stringify(sessionLogs));
           renderStats();
           // Clear input fields
           document.querySelectorAll(".data-input").forEach(input => input.value = "");
