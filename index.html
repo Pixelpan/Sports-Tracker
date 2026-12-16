@@ -23,12 +23,21 @@
       </thead>
       <tbody id="summary-body"></tbody>
     </table>
-    
-    <data class="week-filter" id="week-filter">
+
+    <div class="deletion-buttons">
+      <button class="delete-btn" id="reset-btn">Reset Data</button>
+      <button class="delete-btn" id="delete-player-btn">Delete Player</button>
+      <button class="delete-btn" id="delete-week-btn">Delete Week</button>
+      <button class="delete-btn" id="delete-player-week-btn">Delete Player's Week</button>
+      <input type="text" class="data-input" id="delete-player-input" placeholder="Enter Player Name">
+      <input type="text" class="data-input" id="delete-week-input" placeholder="Enter Week (e.g., W1, W2)">
+    </div>
+
+    <div class="week-filter">
       <input type="text" class="data-input" id="week-filter-input" placeholder="Enter Week (e.g., W1, W2)">
       <button class="apply-filter-btn" id="apply-filter-btn">Apply Filter</button>
       <button class="clear-filter-btn" id="clear-filter-btn">Clear Filter</button>
-    </data>
+    </div>
 
     <div class="data-entry">
       <input type="text" class="data-input" id="name-adder" placeholder="Add Name">

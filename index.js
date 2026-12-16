@@ -1,6 +1,3 @@
-// Add button to delete specific weeks 5
-// make delte buttondlete hole player 4
-
 // 1. INPUT DATA: Raw session logs (add more players or weeks here)
 let sessionLogs = JSON.parse(localStorage.getItem("sessionLogs")) || [
   { player: "Maya", pos: "OH", week: "W1", attended: 1, kills: 14, err: 5, att: 36, aces: 3, serErr: 2 },
@@ -42,8 +39,8 @@ document.querySelector(".add-player-btn").addEventListener("click", () => {
   }
 });
 
+// 2. MANIULATION: choose which logs to display (all, filtered by week, or deletion) 
 let chosenSessionLogs = sessionLogs;
-// 2. MATH: Group logs by player and sum their totals
 
 document.getElementById("apply-filter-btn").addEventListener("click", () => {
     const weekInput = document.getElementById("week-filter-input").value.trim();
@@ -59,9 +56,58 @@ document.getElementById("clear-filter-btn").addEventListener("click", () => {
     renderStats();
 });
 
+document.getElementById("reset-btn").addEventListener("click", () => {
+  if (confirm("Are you sure you want to reset all data?")) {
+    sessionLogs = [];
+    localStorage.removeItem("sessionLogs");
+    chosenSessionLogs = sessionLogs;
+    renderStats();
+  }
+});
+
+document.getElementById("delete-player-btn").addEventListener("click", () => {
+  const playerInput = document.getElementById("delete-player-input").value.trim();
+
+  if (playerInput) {
+    sessionLogs = sessionLogs.filter(log => log.player !== playerInput);
+    localStorage.setItem("sessionLogs", JSON.stringify(sessionLogs));
+    chosenSessionLogs = sessionLogs;
+    renderStats();
+
+    document.getElementById("delete-player-input").value = "";
+  }
+});
+
+document.getElementById("delete-week-btn").addEventListener("click", () => {
+  const weekInput = document.getElementById("delete-week-input").value.trim();
+
+  if (weekInput) {
+    sessionLogs = sessionLogs.filter(log => log.week !== weekInput);
+    localStorage.setItem("sessionLogs", JSON.stringify(sessionLogs));
+    chosenSessionLogs = sessionLogs;
+    renderStats();
+
+    document.getElementById("delete-week-input").value = "";
+  }
+});
+
+document.getElementById("delete-player-week-btn").addEventListener("click", () => {
+  const playerInput = document.getElementById("delete-player-input").value.trim();
+  const weekInput = document.getElementById("delete-week-input").value.trim();
+
+  if (playerInput && weekInput) {
+    sessionLogs = sessionLogs.filter(log => !(log.player === playerInput && log.week === weekInput));
+    localStorage.setItem("sessionLogs", JSON.stringify(sessionLogs));
+    chosenSessionLogs = sessionLogs;
+    renderStats();
+
+    document.getElementById("delete-player-input").value = "";
+    document.getElementById("delete-week-input").value = "";
+  }
+});
+
+// 3. MATH: Group logs by player and sum their totals
 function renderStats() {
-
-
   const grouped = {};
   for (const row of chosenSessionLogs) {
     if (!grouped[row.player]) {
@@ -82,7 +128,7 @@ function renderStats() {
     p.serErr += row.serErr;
   }
 
-  // 3. OUTPUT: Calculate percentages and render rows into the HTML table
+  // 4. OUTPUT: Calculate percentages and render rows into the HTML table
   let tbody = document.getElementById("summary-body");
   tbody.innerHTML = "";
   Object.values(grouped).forEach(p => {
