@@ -5,7 +5,13 @@ let sessionLogs = JSON.parse(localStorage.getItem("sessionLogs")) || [
   { player: "Chloe", pos: "MB", week: "W1", attended: 1, kills: 10, err: 2, att: 20, aces: 1, serErr: 1 },
   { player: "Chloe", pos: "MB", week: "W2", attended: 0, kills: 0, err: 0, att: 0, aces: 0, serErr: 0 },
   { player: "Elena", pos: "S", week: "W1", attended: 1, kills: 4, err: 1, att: 10, aces: 2, serErr: 0 },
-  { player: "Elena", pos: "S", week: "W2", attended: 1, kills: 5, err: 1, att: 12, aces: 3, serErr: 1 }
+  { player: "Elena", pos: "S", week: "W2", attended: 1, kills: 5, err: 1, att: 12, aces: 3, serErr: 1 },
+  { player: "Chase", pos: "OH", week: "W1", attended: 0, kills: 0, err: 0, att: 0, aces: 0, serErr: 0 },
+  { player: "Chase", pos: "OH", week: "W2", attended: 1, kills: 13, err: 6, att: 38, aces: 4, serErr: 3 },
+  { player: "Mark", pos: "S", week: "W1", attended: 1, kills: 7, err: 4, att: 24, aces: 3, serErr: 2 },
+  { player: "Mark", pos: "S", week: "W2", attended: 1, kills: 0, err: 0, att: 0, aces: 0, serErr: 0 },
+  { player: "Michael", pos: "L", week: "W1", attended: 1, kills: 4, err: 1, att: 10, aces: 2, serErr: 1 },
+  { player: "Michael", pos: "L", week: "W2", attended: 0, kills: 0, err: 0, att: 0, aces: 0, serErr: 0 }
 ];
 
 document.querySelector(".add-player-btn").addEventListener("click", () => {
@@ -39,7 +45,7 @@ document.querySelector(".add-player-btn").addEventListener("click", () => {
   }
 });
 
-// 2. MANIULATION: choose which logs to display (all, filtered by week, or deletion) 
+// 2. MANIPULATION: choose which logs to display (all, filtered by week, or deletion) 
 let chosenSessionLogs = sessionLogs;
 
 document.getElementById("apply-filter-btn").addEventListener("click", () => {
@@ -75,6 +81,8 @@ document.getElementById("delete-player-btn").addEventListener("click", () => {
     renderStats();
 
     document.getElementById("delete-player-input").value = "";
+  } else {
+    alert("Please enter a player name to delete.");
   }
 });
 
@@ -88,6 +96,8 @@ document.getElementById("delete-week-btn").addEventListener("click", () => {
     renderStats();
 
     document.getElementById("delete-week-input").value = "";
+  } else {
+    alert("Please enter a week to delete.");
   }
 });
 
@@ -103,6 +113,8 @@ document.getElementById("delete-player-week-btn").addEventListener("click", () =
 
     document.getElementById("delete-player-input").value = "";
     document.getElementById("delete-week-input").value = "";
+  } else {
+    alert("Please enter both a player name and a week to delete.");
   }
 });
 
